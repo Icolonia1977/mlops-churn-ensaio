@@ -1,0 +1,5 @@
+data_hora,git_sha,modelo,roc_auc,pr_auc,limiar,contatados,precisao,recall,lucro,lucro_por_1000,n,taxa_churn,escolhido
+2026-12-22 02:04,cfb83e4,baseline,0.5,0.0887,1.0,0,0.0,0.0,0.0,0.0,4000,0.0887,False
+2026-12-22 02:04,cfb83e4,regressao_logistica,0.7811,0.3026,0.31,188,0.4096,0.2169,2580.0,645.0,4000,0.0887,True
+2026-12-22 02:04,cfb83e4,random_forest,0.7661,0.27,0.37,52,0.4808,0.0704,1380.0,345.0,4000,0.0887,False
+2026-12-22 02:04,cfb83e4,gradient_boosting,0.7687,0.276,0.48,40,0.65,0.0732,2280.0,570.0,4000,0.0887,False
