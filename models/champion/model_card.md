@@ -3,19 +3,19 @@
 | Campo | Valor |
 | --- | --- |
 | Algoritmo | regressao_logistica |
-| Treinado em | 2026-12-22 02:04 UTC (commit cfb83e4) |
-| Dados de treino | 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12 |
-| Limiar de contato | 0.31 |
+| Treinado em | 2026-12-22 02:04 UTC (commit bf14259) |
+| Dados de treino | 2025-10, 2025-11, 2025-12, 2026-01, 2026-02, 2026-03 (75%) |
+| Limiar de contato | 0.30 |
 
-## Desempenho no teste (2026-01)
+## Desempenho no teste (2026-03 (25% de disputa))
 
 | Métrica | Modelo | Não fazer nada |
 | --- | --- | --- |
-| ROC-AUC | 0.771 | 0.500 |
-| PR-AUC | 0.306 | 0.098 |
-| Clientes contatados | 193 de 4000 | 0 |
-| Precisão / recall | 45.1% / 22.3% | - |
-| Lucro da campanha | R$ 4,080 | R$ 0 |
+| ROC-AUC | 0.804 | 0.500 |
+| PR-AUC | 0.553 | 0.208 |
+| Clientes contatados | 217 de 1000 | 0 |
+| Precisão / recall | 48.4% / 50.5% | - |
+| Lucro da campanha | R$ 5,880 | R$ 0 |
 
 ## Uso pretendido e limites
 

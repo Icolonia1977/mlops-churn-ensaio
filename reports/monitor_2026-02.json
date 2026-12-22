@@ -1,0 +1,79 @@
+{
+  "mes": "2026-02",
+  "versao_modelo": 1,
+  "drift": [
+    {
+      "variavel": "tempo_cliente_meses",
+      "psi": 0.003,
+      "status": "ok"
+    },
+    {
+      "variavel": "score_do_modelo",
+      "psi": 0.002,
+      "status": "ok"
+    },
+    {
+      "variavel": "mensalidade",
+      "psi": 0.001,
+      "status": "ok"
+    },
+    {
+      "variavel": "chamados_suporte_90d",
+      "psi": 0.001,
+      "status": "ok"
+    },
+    {
+      "variavel": "uso_gb_mes",
+      "psi": 0.001,
+      "status": "ok"
+    },
+    {
+      "variavel": "canal_aquisicao",
+      "psi": 0.001,
+      "status": "ok"
+    },
+    {
+      "variavel": "quedas_conexao_mes",
+      "psi": 0.0,
+      "status": "ok"
+    },
+    {
+      "variavel": "plano",
+      "psi": 0.0,
+      "status": "ok"
+    },
+    {
+      "variavel": "atraso_pagamento_dias",
+      "psi": 0.0,
+      "status": "ok"
+    },
+    {
+      "variavel": "tem_fidelidade",
+      "psi": 0.0,
+      "status": "ok"
+    },
+    {
+      "variavel": "regiao",
+      "psi": 0.0,
+      "status": "ok"
+    }
+  ],
+  "variaveis_criticas": [],
+  "desempenho": {
+    "roc_auc": 0.7831,
+    "pr_auc": 0.3119,
+    "limiar": 0.31,
+    "contatados": 175,
+    "precisao": 0.4057,
+    "recall": 0.1909,
+    "lucro": 2280.0,
+    "lucro_por_1000": 570.0,
+    "n": 4000,
+    "taxa_churn": 0.093,
+    "pr_auc_esperada": 0.3064,
+    "queda_pr_auc": -0.018,
+    "lucro_por_1000_esperado": 1020.0
+  },
+  "precisa_retreino": false,
+  "motivos": []
+}
