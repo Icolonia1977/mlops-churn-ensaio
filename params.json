@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "dados": {
+    "clientes_por_mes": 4000,
+    "meses_treino": ["2025-07", "2025-08", "2025-09", "2025-10", "2025-11"],
+    "mes_validacao": "2025-12",
+    "mes_teste": "2026-01",
+    "meses_producao": ["2026-02", "2026-03"],
+    "cenarios": {"2026-03": "concorrente"},
+    "janela_retreino_meses": 6
+  },
+  "negocio": {
+    "valor_cliente_retido": 600,
+    "custo_acao": 60,
+    "taxa_sucesso_retencao": 0.30
+  },
+  "gate": {
+    "pr_auc_min": 0.25,
+    "lucro_min_por_1000": 0
+  },
+  "monitor": {
+    "psi_alerta": 0.10,
+    "psi_critico": 0.25,
+    "queda_pr_auc_max": 0.15
+  }
+}

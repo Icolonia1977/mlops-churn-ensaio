@@ -1,0 +1,82 @@
+# Produção mensal: pontua a base, monitora e, se preciso, retreina.
+# Um novo campeão NUNCA entra direto: o workflow abre um Pull Request para um humano aprovar.
+#
+# Pré-requisito (uma vez): Settings > Actions > General > Workflow permissions >
+#   marcar "Read and write permissions" e "Allow GitHub Actions to create and approve pull requests".
+name: Produção - scoring, monitoramento e retreino
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"   # dia 1 de cada mês, 06h de Brasília
+  workflow_dispatch:
+    inputs:
+      mes:
+        description: "Mês da base (AAAA-MM)"
+        required: true
+        default: "2026-03"
+      com_rotulos:
+        description: "Os rótulos de churn do mês já chegaram?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mensal:
+    runs-on: ubuntu-latest
+    env:
+      MES: ${{ inputs.mes || '2026-03' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Obter dados do mês (aqui, simulados)
+        run: python -m src.data
+
+      - name: Scoring em lote com o campeão
+        run: python -m src.predict --mes "$MES"
+
+      - name: Guardar a lista de contato
+        uses: actions/upload-artifact@v4
+        with:
+          name: lista-retencao-${{ env.MES }}
+          path: outputs/
+
+      - name: Monitorar drift e desempenho
+        id: monitor
+        run: |
+          if [ "${{ inputs.com_rotulos }}" = "false" ]; then
+            python -m src.monitor --mes "$MES"
+          else
+            python -m src.monitor --mes "$MES" --com-rotulos
+          fi
+
+      - name: Retreino champion/challenger
+        if: steps.monitor.outputs.precisa_retreino == 'true'
+        run: python -m src.retrain --mes "$MES"
+
+      - name: Abrir Pull Request com relatórios e, se houver, o novo campeão
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          RAMO="producao/$MES-${{ github.run_number }}"
+          git checkout -b "$RAMO"
+          git add reports/ models/
+          if git diff --cached --quiet; then
+            echo "Nada novo para registrar."; exit 0
+          fi
+          git commit -m "Produção $MES: monitoramento e retreino"
+          git push origin "$RAMO"
+          gh pr create --base main --head "$RAMO" \
+            --title "Produção $MES: monitoramento e retreino" \
+            --body-file "reports/monitor_$MES.md"

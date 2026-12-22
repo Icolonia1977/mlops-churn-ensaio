@@ -1,0 +1,40 @@
+# Integração contínua: a cada push ou pull request, testa, treina e aplica o quality gate.
+# Se algo falhar, o commit fica com X vermelho e o PR não deve ser aprovado.
+name: CI - testes, treino e quality gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  treinar-e-validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testes (contrato de dados, regra de negócio, modelo)
+        run: pytest -q
+
+      - name: Gerar dados
+        run: python -m src.data
+
+      - name: Treinar e comparar candidatos
+        run: python -m src.train
+
+      - name: Quality gate
+        run: python -m src.gate
+
+      - name: Guardar o modelo candidato
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelo-candidato
+          path: artifacts/candidato/

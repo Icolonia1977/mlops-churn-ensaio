@@ -1,0 +1,9 @@
+# Dados nunca vão para o Git (tamanho e LGPD). São regenerados por `python -m src.data`.
+data/
+# Saídas temporárias de cada execução
+artifacts/
+outputs/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# O que VAI para o Git: código, params.json, models/ (campeão + histórico) e reports/
