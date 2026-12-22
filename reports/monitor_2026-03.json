@@ -1,35 +1,30 @@
 {
   "mes": "2026-03",
-  "versao_modelo": 1,
+  "versao_modelo": 2,
   "drift": [
     {
       "variavel": "mensalidade",
-      "psi": 1.563,
+      "psi": 1.211,
       "status": "critico"
     },
     {
       "variavel": "quedas_conexao_mes",
-      "psi": 0.532,
+      "psi": 0.459,
       "status": "critico"
     },
     {
       "variavel": "score_do_modelo",
-      "psi": 0.347,
+      "psi": 0.378,
       "status": "critico"
     },
     {
       "variavel": "chamados_suporte_90d",
-      "psi": 0.314,
-      "status": "critico"
+      "psi": 0.239,
+      "status": "atencao"
     },
     {
       "variavel": "tempo_cliente_meses",
-      "psi": 0.002,
-      "status": "ok"
-    },
-    {
-      "variavel": "uso_gb_mes",
-      "psi": 0.002,
+      "psi": 0.001,
       "status": "ok"
     },
     {
@@ -38,7 +33,7 @@
       "status": "ok"
     },
     {
-      "variavel": "regiao",
+      "variavel": "uso_gb_mes",
       "psi": 0.001,
       "status": "ok"
     },
@@ -48,12 +43,17 @@
       "status": "ok"
     },
     {
+      "variavel": "tem_fidelidade",
+      "psi": 0.0,
+      "status": "ok"
+    },
+    {
       "variavel": "canal_aquisicao",
       "psi": 0.0,
       "status": "ok"
     },
     {
-      "variavel": "tem_fidelidade",
+      "variavel": "regiao",
       "psi": 0.0,
       "status": "ok"
     }
@@ -61,26 +61,25 @@
   "variaveis_criticas": [
     "mensalidade",
     "quedas_conexao_mes",
-    "score_do_modelo",
-    "chamados_suporte_90d"
+    "score_do_modelo"
   ],
   "desempenho": {
-    "roc_auc": 0.8066,
-    "pr_auc": 0.5529,
-    "limiar": 0.31,
-    "contatados": 702,
-    "precisao": 0.5556,
-    "recall": 0.4676,
-    "lucro": 28080.0,
-    "lucro_por_1000": 7020.0,
+    "roc_auc": 0.8243,
+    "pr_auc": 0.5964,
+    "limiar": 0.3,
+    "contatados": 938,
+    "precisao": 0.5235,
+    "recall": 0.5887,
+    "lucro": 32100.0,
+    "lucro_por_1000": 8025.0,
     "n": 4000,
     "taxa_churn": 0.2085,
-    "pr_auc_esperada": 0.3064,
-    "queda_pr_auc": -0.805,
-    "lucro_por_1000_esperado": 1020.0
+    "pr_auc_esperada": 0.5528,
+    "queda_pr_auc": -0.079,
+    "lucro_por_1000_esperado": 5880.0
   },
   "precisa_retreino": true,
   "motivos": [
-    "drift crítico em mensalidade, quedas_conexao_mes, score_do_modelo, chamados_suporte_90d"
+    "drift crítico em mensalidade, quedas_conexao_mes, score_do_modelo"
   ]
 }
